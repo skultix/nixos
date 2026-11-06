@@ -226,6 +226,22 @@
         "type": "github"
       }
     },
+    "discord-system24": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793074748,
+        "narHash": "sha256-rzXV0s9ZMIlN2SeeIqYJi5UqCFHp9o8mmZmAxJEAWPA=",
+        "owner": "refact0r",
+        "repo": "system24",
+        "rev": "7f5fb67937813bf3365198c4eae1d3011309cb45",
+        "type": "github"
+      },
+      "original": {
+        "owner": "refact0r",
+        "repo": "system24",
+        "type": "github"
+      }
+    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -1060,6 +1076,7 @@
         "cachyos-kernel": "cachyos-kernel",
         "claude-desktop": "claude-desktop",
         "claude-switch": "claude-switch",
+        "discord-system24": "discord-system24",
         "disko": "disko",
         "eh": "eh",
         "flatpak": "flatpak",

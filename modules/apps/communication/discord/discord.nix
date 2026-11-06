@@ -19,14 +19,15 @@
 			};
 		};
 
-		config = let
-		system24 = "https://raw.githubusercontent.com/refact0r/system24/refs/heads/main/theme/system24.theme.css";
-		in {
-			enabledThemeLinks = [ system24 ];
+		config = {
+			enabledThemes = [ "system24.css" ];
 
 			frameless = true;
 		};
 	};
+
+	# config.themes.<name> doesn't work lol
+	xdg.configFile."Equicord/themes/system24.css".source = "${inputs.discord-system24}/build/system24.css";
 
 	stylix.targets.nixcord.enable = false;
 

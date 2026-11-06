@@ -45,6 +45,11 @@
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 
+		discord-system24 = {
+			url = "github:refact0r/system24";
+			flake = false;
+		};
+
 		disko = {
 			url = "github:nix-community/disko";
 			inputs.nixpkgs.follows = "nixpkgs";
