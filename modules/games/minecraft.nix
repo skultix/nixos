@@ -10,7 +10,10 @@ in {
 			clients = {
 				lunar.enable = lib.mkEnableOption "enable Lunar Client";
 				oneclient.enable = lib.mkEnableOption "enable OneClient/OneLauncher";
-				modrinth.enable = lib.mkOption { default = true; };
+				modrinth = {
+					enable = lib.mkOption { default = true; };
+					useNative = lib.mkOption { default = false; }; # use flatpak instead
+				};
 			};
 
 			cubelify.enable = lib.mkOption {
@@ -49,10 +52,14 @@ in {
 
 		home.packages = with pkgs; []
 		++ lib.optional minecraft.clients.lunar.enable lunar-client
-		++ lib.optional minecraft.clients.modrinth.enable modrinth-app
+		++ lib.optional (minecraft.clients.modrinth.enable && minecraft.clients.modrinth.useNative) modrinth-app
 		++ lib.optional minecraft.clients.oneclient.enable inputs.oneclient.packages.${pkgs.stdenv.hostPlatform.system}.default
 		++ lib.optional minecraft.cubelify.enable cubelify
 		;
+
+		services.flatpak.packages = lib.mkIf (minecraft.clients.modrinth.enable && !minecraft.clients.modrinth.useNative) [
+			"com.modrinth.ModrinthApp"
+		];
 
 		programs.niri.settings.window-rules = [{
 			matches = [{
