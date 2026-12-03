@@ -1,6 +1,7 @@
 { inputs, pkgs, ... }: {
 	environment.systemPackages = with pkgs; [
-		inputs.aspid.packages.${pkgs.stdenv.hostPlatform.system}.default
+		# TODO: fix aspid
+		# inputs.aspid.packages.${pkgs.stdenv.hostPlatform.system}.default
 		lumafly
 	];
 }
