@@ -126,6 +126,11 @@
 
 		voxtype.url = "github:peteonrails/voxtype/v0.7.5";
 
+		ytm-rs = {
+			url = "github:grapedjuice/ytm-rs";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
+
 		import-tree.url = "github:vic/import-tree";
 	};
 

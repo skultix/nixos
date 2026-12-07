@@ -6,7 +6,8 @@
 			action.spawn-sh = action;
 		};
 
-		default-player = "YoutubeMusic";
+		# default-player = "YoutubeMusic";
+		default-player = "ytm_rs";
 		playerctl-flags = ["-p ${default-player}"];
 		playerctl = "playerctl ${builtins.concatStringsSep " " playerctl-flags}";
 		in {
