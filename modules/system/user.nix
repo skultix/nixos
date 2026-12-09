@@ -4,6 +4,9 @@
 		uid = 1000;
 		home = "/home/skultix";
 		extraGroups = [ "wheel" ];
+
+		# Stay logged in even if I log out of desktop
+		linger = true;
 	};
 
 	home-manager = {
