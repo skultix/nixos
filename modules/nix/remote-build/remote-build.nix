@@ -10,6 +10,10 @@ in lib.mkMerge [
 		};
 
 		nix.settings.trusted-users = [ "nixbld-remote" ];
+
+		# Builds (incl. remote ones from the laptop) still use all idle CPU, but
+		# yield to interactive apps on the desktop.
+		nix.daemonCPUSchedPolicy = "batch";
 	})
 	(lib.mkIf (!is-pc) { # Use the PC remote builder on other devices
 		nix.distributedBuilds = true;
@@ -18,7 +22,7 @@ in lib.mkMerge [
 			hostName = "skultikpc-nix-builder";
 			systems = [ "x86_64-linux" ];
 			speedFactor = 4;
-			maxJobs = 64;
+			maxJobs = 16; # each job may also use all 16 threads (cores = 0)
 			publicHostKey = null; # verified via programs.ssh.knownHosts below; can't use buildMachines as the ssh alias rewrites HostName
 			sshKey = private-key;
 			protocol = "ssh-ng";
