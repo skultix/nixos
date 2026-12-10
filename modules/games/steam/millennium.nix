@@ -7,7 +7,7 @@
 
 	config = lib.mkIf config.cfg.games.steam.enableMillennium {
 		# <== Millennium ==>
-		nixpkgs.overlays = [ inputs.millennium.overlays.default ];
-		programs.steam.package = pkgs.millennium-steam;
+		# nixpkgs.overlays = [ inputs.millennium.overlays.default ];
+		programs.steam.package = pkgs.steamWithMillennium;
 	};
 }

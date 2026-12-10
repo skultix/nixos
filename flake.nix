@@ -78,11 +78,6 @@
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 
-		millennium = {
-			url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
-			inputs.nixpkgs.follows = "nixpkgs";
-		};
-
 		oneclient = {
 			url = "github:Polyfrost/OneLauncher";
 			inputs.nixpkgs.follows = "nixpkgs";
