@@ -5,7 +5,7 @@
 
 	xdg.configFile."macchina/macchina.toml".text = ''
 	theme = "custom"
-	show = ["Host", "Kernel", "Distribution", "Memory", "DiskSpace", "Uptime"]
+	show = ["Host", "Distribution", "Kernel", "Memory", "DiskSpace", "Uptime"]
 	disks = ["/"]
 	'';
 
