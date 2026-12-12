@@ -62,6 +62,11 @@ in {
 			"com.modrinth.ModrinthApp"
 		];
 
+		# single instance dbus claim so login links don't just open a different window
+		services.flatpak.overrides = lib.mkIf (minecraft.clients.modrinth.enable && !minecraft.clients.modrinth.useNative) {
+			"com.modrinth.ModrinthApp"."Session Bus Policy"."org.ModrinthApp.SingleInstance" = "own";
+		};
+
 		programs.niri.settings.window-rules = [{
 			matches = [{
 				app-id = "[Mm]inecraft.*";
