@@ -119,6 +119,11 @@
 			url = "github:tinted-theming/schemes";
 		};
 
+		umbriel = {
+			url = "github:noctalia-dev/umbriel";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
+
 		vercel-cli = {
 			url = "github:skultix/vercel-cli-flake";
 			inputs.nixpkgs.follows = "nixpkgs";
