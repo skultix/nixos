@@ -43,6 +43,7 @@ in {
 				additionalPrograms = with pkgs; [ ffmpeg ];
 				jdks = with pkgs; [
 					graalvmPackages.graalvm-ce
+					temurin-bin-8
 					zulu17
 					zulu
 					zulu25
