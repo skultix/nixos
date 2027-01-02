@@ -3,8 +3,6 @@ readKey = path: lib.removeSuffix "\n" (builtins.readFile path);
 
 identityPaths = [
 	"/etc/agenix/key.txt"
-	# TEMPORARY: remove once all secrets are rekeyed to post-quantum recipients
-	"/etc/ssh/ssh_host_ed25519_key"
 ];
 
 masterIdentities = [
