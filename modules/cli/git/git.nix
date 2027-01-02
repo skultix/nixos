@@ -47,7 +47,8 @@
 		};
 		signing = {
 			signByDefault = true;
-			format = "openpgp";
+			format = "ssh";
+			key = "~/.ssh/id_ecdsa384_github.pub";
 		};
 		maintenance.enable = true;
 	};
