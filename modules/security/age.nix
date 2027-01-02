@@ -1,12 +1,22 @@
-{ inputs, pkgs, config, ... }: let
+{ inputs, pkgs, lib, config, ... }: let
+readKey = path: lib.removeSuffix "\n" (builtins.readFile path);
+
 identityPaths = [
+	"/etc/agenix/key.txt"
+	# TEMPORARY: remove once all secrets are rekeyed to post-quantum recipients
 	"/etc/ssh/ssh_host_ed25519_key"
 ];
+
 masterIdentities = [
-	"/home/skultix/.ssh/agenix"
+	{
+		# quoted string, not a path literal, so the private key is never copied to the store
+		identity = "/home/skultix/.config/age/key.txt";
+		pubkey = readKey ../../keys/skultix.pub;
+	}
 ];
+
 backupKeys = [
-	"age10mkguxj35lec52xls4vraleq74mrfdl5sk2vu08t5gku8wtn9egsxftpva"
+	(readKey ../../keys/backup.pub)
 ];
 
 agenix-rekey-package = inputs.agenix-rekey.packages.${pkgs.stdenv.hostPlatform.system}.default;
@@ -25,7 +35,7 @@ in {
 	age.identityPaths = identityPaths;
 
 	age.rekey = {
-		hostPubkey = config.identities.this.ssh-pubkey;
+		hostPubkey = readKey (../../keys + "/${config.networking.hostName}.pub");
 		masterIdentities = masterIdentities;
 		extraEncryptionPubkeys = backupKeys;
 		storageMode = "local";

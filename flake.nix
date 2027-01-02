@@ -185,6 +185,7 @@
 		agenix-rekey = inputs.agenix-rekey.configure {
 			userFlake = self;
 			nixosConfigurations = self.nixosConfigurations;
+			extraDecryptionArgs = ["-i" "/home/skultix/.ssh/agenix"];
 		};
 	};
 }
